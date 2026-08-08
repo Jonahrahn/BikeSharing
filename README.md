@@ -2,7 +2,8 @@
 
 An interactive look at **who rides NYC Citi Bike, when they ride, and where trips start**—based on August 2019 trip data.
 
-**[Open the interactive Tableau story →](https://public.tableau.com/app/profile/jonah.rahn/viz/NYCBIke/NYCCitiBike?publish=yes)**
+**[Open the interactive Tableau story →](https://public.tableau.com/app/profile/jonah.rahn/viz/NYCBIke/NYCCitiBike?publish=yes)**  
+**[Open the local showcase page →](showcase.html)** (open in your browser after cloning)
 
 ## The problem
 
@@ -68,7 +69,13 @@ Combining membership type and gender shows that male subscribers are the largest
 
 | File | What it is |
 |------|------------|
+| `showcase.html` | Plain-language walkthrough with key charts |
 | `NYC_CitiBike_Challenge.ipynb` | Notebook that prepares the trip data for Tableau |
 | `Images/` | Screenshots from the Tableau story |
+| `requirements.txt` | Python packages for the notebook |
 
-The interactive dashboard lives on Tableau Public (link at the top). Source CSVs are large and are not stored in this repository.
+```bash
+open showcase.html   # or double-click the file
+```
+
+The full interactive dashboard lives on Tableau Public (link at the top). Source CSVs are large and are not stored in this repository.
