@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NYC Citi Bike Trends</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #10233a;
+      --muted: #4d6278;
+      --paper: #eef3f8;
+      --panel: #ffffff;
+      --accent: #0b6e99;
+      --line: #c9d6e4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans", sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, #d9e8f4 0%, var(--paper) 38%, var(--paper) 100%);
+      line-height: 1.55;
+    }
+    .wrap { width: min(920px, calc(100% - 2rem)); margin: 0 auto; }
+    .hero {
+      min-height: 72vh;
+      display: flex;
+      align-items: flex-end;
+      padding: 3.5rem 0 2.5rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(2.5rem, 6vw, 3.8rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.75rem;
+      line-height: 1.05;
+    }
+    .lede {
+      margin: 0 0 1.4rem;
+      max-width: 34rem;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+    .cta {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.7rem 1.1rem;
+      border-radius: 8px;
+    }
+    .cta:hover { filter: brightness(1.05); }
+    main { padding: 2.5rem 0 3.5rem; }
+    section { margin-bottom: 2.75rem; }
+    h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.55rem;
+      margin: 0 0 0.45rem;
+    }
+    .section-lede { color: var(--muted); margin: 0 0 1rem; max-width: 40rem; }
+    figure {
+      margin: 0;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    figcaption {
+      padding: 0.85rem 1rem 1rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .findings {
+      display: grid;
+      gap: 0.85rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .findings li {
+      padding: 0.9rem 1rem;
+      background: rgba(255,255,255,0.7);
+      border-left: 3px solid var(--accent);
+    }
+    .findings strong { display: block; margin-bottom: 0.2rem; }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 1.4rem 0 2.4rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <h1 class="brand">NYC Citi Bike Trends</h1>
+      <p class="lede">
+        Who rides, when they ride, and where trips start—based on August 2019
+        Citi Bike data.
+      </p>
+      <a class="cta" href="https://public.tableau.com/app/profile/jonah.rahn/viz/NYCBIke/NYCCitiBike?publish=yes" target="_blank" rel="noopener">
+        Open interactive Tableau story
+      </a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <h2>What the data shows</h2>
+      <ul class="findings">
+        <li>
+          <strong>Members take most of the trips</strong>
+          Over 75% of rides came from annual subscribers, not one-time customers.
+        </li>
+        <li>
+          <strong>Demand spikes around commute hours</strong>
+          Heatmaps darken near a typical 9-to-5 workday pattern.
+        </li>
+        <li>
+          <strong>Male members are the largest group</strong>
+          Combining membership and gender shows male subscribers dominate usage.
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Landing view</h2>
+      <p class="section-lede">Busy start areas, member vs. casual mix, and trips by hour.</p>
+      <figure>
+        <img src="Images/Initial.png" alt="Map of busy Citi Bike start areas with member share and hourly trips" />
+        <figcaption>High-traffic start locations, membership mix, and daily demand curve.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>When people ride</h2>
+      <p class="section-lede">Darker cells mean more trips. Commute windows stand out.</p>
+      <figure>
+        <img src="Images/heatmap1.png" alt="Heatmap of Citi Bike trips by day and hour" />
+        <figcaption>Trip volume by day of week and hour of day.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Who uses the system most</h2>
+      <p class="section-lede">Membership type and gender together point to the core user base.</p>
+      <figure>
+        <img src="Images/heatmap3.png" alt="Usage breakdown by membership type and gender" />
+        <figcaption>Male subscribers account for the largest share of trips in this dataset.</figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Open this page locally after cloning, or use the Tableau link above for the full interactive story.
+    </div>
+  </footer>
+</body>
+</html>

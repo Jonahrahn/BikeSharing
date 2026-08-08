@@ -1,46 +1,81 @@
-# BikeSharing
-For this project, the data from the Citi Bike program in New York City will help provide an analysis for the trends recorded.
+# NYC Citi Bike Trends
 
-## Tableau Visualizations
-You can use the [Link to Tableau Public](https://public.tableau.com/app/profile/jonah.rahn/viz/NYCBIke/NYCCitiBike?publish=yes) to navigate and preview the content from the interactive dashboard to display the visualizations in story form.
+An interactive look at **who rides NYC Citi Bike, when they ride, and where trips start**—based on August 2019 trip data.
 
+**[Open the interactive Tableau story →](https://public.tableau.com/app/profile/jonah.rahn/viz/NYCBIke/NYCCitiBike?publish=yes)**  
+**[Open the local showcase page →](showcase.html)** (open in your browser after cloning)
 
-## Resources
-- 201908-citibike-tripdata.csv
-- NYC_CitiBike_Challenge
-- citi_data.csv
---------------
-- Python(Jupyter Notebook)
-- Tableau
+## The problem
 
+Bike-share operators need a clear picture of demand: peak hours, busy neighborhoods, and whether riders are members or one-time customers. Without that, it is hard to staff docks, plan bike placement, or market memberships effectively.
 
-## Overview of Project:
-The first portion of this challenge was to take the csv data and convert the datatypes in python to make it more accesible in Tableau. Once we have loaded the dataset into Tableau, the data can be manipulated to create visualizations and dashboards. The visualizations have been prepared to show all the sides to the business and the information that can influence decisions. The images of the visualizations below show the Citi Bike data that will help us learn the trends behind the data.
+## What I did
 
+1. Cleaned and prepared August 2019 Citi Bike trip data in Python (Jupyter / pandas), including converting trip length into a format Tableau can use.
+2. Built an interactive Tableau Public story with maps, charts, and heatmaps to explore usage patterns.
+3. Summarized the clearest trends for a business audience.
 
-## Results:
+## Key findings
 
-![image_name](Images/Initial.png)
+- **Most rides are by members.** Over 75% of trips came from subscribers (annual members), not casual one-time customers.
+- **Riders peak around commute hours.** Heatmaps show the busiest times lining up with a typical 9-to-5 workday.
+- **Male members make up the core user base.** When membership type and gender are viewed together, male subscribers account for the largest share of trips.
+- **High-traffic start areas stand out on the map.** Certain neighborhoods generate far more trip starts than others.
 
--In this first page of the data story, highlighted up front is the map of the high traffic areas for bike use. The next visualization on the side is a pie chart showing over 75% of the trips are used by subscribers.  The third visualization is a bar chart that is used to show the most traffic amount throughout the day.
+## Visual walkthrough
 
-![image_name](Images/duration.png)
+### Where people ride, who they are, and when demand peaks
 
-- This graph takes the data and the trip duration to find how long the average trip for all users is.
+![Landing dashboard: map of busy start areas, member vs casual pie chart, and trips by hour](Images/Initial.png)
 
-![image_name](Images/gender_duration.png)
+The first view combines a map of high-traffic start locations, a pie chart of members vs. casual riders, and a bar chart of trips throughout the day.
 
-- Here we have the same graph from above yet we added a filter to split the data into the three genders of the data.
+### How long trips tend to last
 
-![image_name](Images/heatmap1.png)
+![Trip duration distribution](Images/duration.png)
 
-- The Heatmap above shows the hours that are the most trafficked by the cell detting darker. The most shaded cells seem to fall around the 9-5 commute times.
+This chart shows the spread of trip lengths across all users—not a single average number, but how common shorter vs. longer rides are.
 
-![image_name](Images/heatmap2.png)
-- Gender is the new addition to this graph as it shares most of the same visual meaning as above but shows the disparity in use.
+### Trip length by reported gender
 
-![image_name](Images/heatmap3.png)
-- When we put all the gender together we see that the major customers of the product are male subscribers.
+![Trip duration split by gender](Images/gender_duration.png)
 
-## Summary:
-After we have seen all the major graphs from the data we can better understand that the majority of the trips are by subscribers while the majority are male. This allows the company to better understand their userbase and how to better meet their needs. When we look at the dataset there are many other categories that could lead to interesting ideas such as, understanding how often subscribers use the product. Other ideas to find with other datasets would be to see how often customers enroll in a subscription.
+The same duration view, split by the gender categories in the dataset (including unknown / not reported).
+
+### Busy hours across the week
+
+![Heatmap of trip starts by day and hour](Images/heatmap1.png)
+
+Darker cells mean more trips. The darkest blocks cluster around weekday commute times.
+
+### Busy hours by gender
+
+![Heatmap of trip starts by day, hour, and gender](Images/heatmap2.png)
+
+Same view with gender included, highlighting differences in when each group rides.
+
+### Who uses the system most
+
+![Usage by membership type and gender](Images/heatmap3.png)
+
+Combining membership type and gender shows that male subscribers are the largest customer segment in this dataset.
+
+## Tools used
+
+- Python (Jupyter Notebook, pandas)
+- Tableau Public
+
+## Explore the repo
+
+| File | What it is |
+|------|------------|
+| `showcase.html` | Plain-language walkthrough with key charts |
+| `NYC_CitiBike_Challenge.ipynb` | Notebook that prepares the trip data for Tableau |
+| `Images/` | Screenshots from the Tableau story |
+| `requirements.txt` | Python packages for the notebook |
+
+```bash
+open showcase.html   # or double-click the file
+```
+
+The full interactive dashboard lives on Tableau Public (link at the top). Source CSVs are large and are not stored in this repository.
